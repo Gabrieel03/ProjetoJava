@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<head>
+	    <meta charset="UTF-8">
+	    <title>Metodista</title>
+	    <link rel="stylesheet" th:href="@{/css/style.css}">
+	</head>
+
+<body>
+    <div class="principal">
+        <img th:src="@{/images/logo.png}">
+    </div>
+
+    <div class="missao">
+        <h2>Missão</h2>
+        <p>
+            Oferecer educação inovadora e de qualidade, capaz de transformar a realidade e contribuir com formação integral do ser humano, baseado nos valores éticos e cristãos Metodistas.
+        </p>
+
+        <h2>Visão</h2>
+        <p>Promover, na perspectiva do anúncio do Reino, uma educação de excelência, humanizada, inovadora e de qualidade, reconhecida nacional e internacionalmente por oferecer serviços de qualidade e relevância social. Contribuindo para a transformação dos estudantes e da sociedade.
+        </p>
+
+        <h2>Valores</h2>
+        <p>Desde a fundação das primeiras instituições de ensino vinculadas ao movimento metodista na Inglaterra no século XVIII, em seu projeto educacional, a Igreja Metodista tem como valores essenciais:
+            Desenvolvimento de consciência crítica da realidade, de senso de justiça, da inclusão e da solidariedade nas relações sociais e de trabalho;
+            Prática reflexiva baseada nos fundamentos ético-cristãos;
+            Inovação e criatividade pautadas na ética para construção e socialização do conhecimento em uma perspectiva cidadã.
+        </p>
+    </div>
+
+    <div class="forms">
+       <form th:action="@{/cadastro}" method="post" th:object="${usuario}">
+            <fieldset>
+                <legend><b>Tem interesse em ser estudante da Metô ?</b></legend>
+
+				<div class="inputs">
+				  <label for="nome">Nome Completo</label>
+                   <input id="nome" type="text" th:field="*{nome}" placeholder="Nome Completo" required>
+                </div> 
+                
+                <div class="inputs">
+                    <label for="cpf">CPF</label>
+                    <input id="cpf" type="text" th:field="*{cpf}" placeholder="Digite seu CPF" required>
+                </div>
+
+                <div class="inputs">
+                    <label for="email">E-mail</label>
+                    <input id="email" type="email" th:field="*{email}" placeholder="Digite seu email" required>
+                </div>
+
+                <div class="inputs">
+                    <label for="telefone">Telefone</label>
+                    <input id="telefone" type="tel" th:field="*{telefone}" placeholder="Digite seu telefone" required>
+                </div>
+
+                <div class="inputs">
+                    <label for="cidade">Cidade</label>
+                    <input id="cidade" type="text" th:field="*{cidade}" placeholder="Cidade" required>
+                </div>
+
+                <div class="inputs">
+                    <label for="endereco">Endereco</label>
+                    <input id="endereco" type="text" th:field="*{endereco}" placeholder="Endereço" required>
+                </div>
+                
+                <div class="botao">
+           			<button type="submit">Enviar</button>
+                </div>
+            </fieldset>
+        </form>
+    </div>
+    
+    <footer>
+        <p>by Rhuan Cavalcante, Gabriela Vidal e Gabriel Andrade.</p>
+    </footer>
+</body>
+</html>
